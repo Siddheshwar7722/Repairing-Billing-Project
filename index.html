@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Computer Repair Shop Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-box">
+        <div class="header">
+            <h2>Laptop & Desktop Repair Service Center</h2>
+            <p class="sub-text">Customer Job Sheet, Repair Tracking & Billing System</p>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-box">
+            <div class="box box-blue">Total Devices<br><b id="total_count">0</b></div>
+            <div class="box box-orange">Pending Work<br><b id="pending_count">0</b></div>
+            <div class="box box-green">Completed Work<br><b id="done_count">0</b></div>
+            <div class="box box-dark">Total Revenue<br><b id="total_amount">Rs. 0</b></div>
+        </div>
+
+        <!-- Entry & Edit Form -->
+        <div class="form-area">
+            <h3 id="form_heading">+ Add New Repair Entry</h3>
+            <input type="hidden" id="edit_index" value="-1">
+            
+            <div class="form-grid">
+                <input type="text" id="cname" placeholder="Customer Name">
+                <input type="text" id="cphone" placeholder="Mobile Number (10 digits)" maxlength="10">
+                
+                <select id="dtype">
+                    <option value="Laptop">Laptop</option>
+                    <option value="Desktop">Desktop PC</option>
+                </select>
+                
+                <input type="text" id="dmodel" placeholder="Model (e.g. HP, Dell, Lenovo)">
+                <input type="text" id="dproblem" placeholder="Problem Details (e.g. Battery, Screen)">
+                <input type="number" id="dcost" placeholder="Repair Charge (Rs)">
+            </div>
+            
+            <button class="save-btn" id="save_btn" onclick="saveData()">Save Repair Entry</button>
+            <button class="cancel-btn" id="cancel_btn" onclick="cancelEdit()" style="display:none;">Cancel</button>
+        </div>
+
+        <!-- Search, Filter & Export Bar -->
+        <div class="list-header">
+            <div class="filter-btns">
+                <button class="f-btn active" onclick="setFilter('All', this)">All</button>
+                <button class="f-btn" onclick="setFilter('Pending', this)">Pending</button>
+                <button class="f-btn" onclick="setFilter('Completed', this)">Completed</button>
+                <button class="excel-btn" onclick="downloadExcel()">Download Excel</button>
+            </div>
+            <input type="text" id="search_box" onkeyup="showList()" placeholder="Search by Name or Mobile...">
+        </div>
+
+        <!-- Data Table -->
+        <table>
+            <tr>
+                <th>Job No</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Mobile</th>
+                <th>Device & Model</th>
+                <th>Problem</th>
+                <th>Charge</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tbody id="table_body"></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
